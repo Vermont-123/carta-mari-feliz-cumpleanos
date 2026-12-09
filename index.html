@@ -245,12 +245,12 @@
 
   @media(max-width:720px){
     .s1-card{padding:1.8rem 2rem;}
-    .letter-stage.show{flex-direction:column;padding:1rem;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
+    .letter-stage.show{flex-direction:column;padding:1.5rem 1rem 1rem;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;gap:1.4rem;}
     .letter-stage.show::-webkit-scrollbar{display:none;}
-    .paper{width:94%;min-height:auto;font-size:.82rem;padding:1.2rem 1.4rem;line-height:1.45;}
-    .photo-strip img{width:20vw;}
-    .photo-frame{width:auto;max-width:70%;align-self:center;padding:.5rem;}
-    .paper{margin-top:1.2rem;}
+    .paper{width:94%;min-height:auto;font-size:.82rem;padding:1.2rem 1.4rem;line-height:1.45;margin-top:2.5rem;}
+    .photo-strip{flex-direction:row;gap:.6rem;justify-content:center;flex-wrap:wrap;}
+    .photo-strip img{width:24vw;max-width:88px;background:#fff;padding:.35rem;border:1px solid #e2e2e2;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+    .photo-frame{width:auto;max-width:100%;align-self:center;padding:0;background:transparent;box-shadow:none;border:none;}
   }
 
   /* hide s3 intro when letter open */
