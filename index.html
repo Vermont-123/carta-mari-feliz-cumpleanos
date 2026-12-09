@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b0102a;
+    --red-dark:#7a0a1c;
+    --white:#ffffff;
+    --ink:#1a1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--red);
+    font-family:'Playfair Display',serif;
+    color:var(--white);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* screens */
+  .screen{
+    position:fixed;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    transition:opacity .7s ease, transform .7s ease, visibility .7s ease;
+    opacity:0;pointer-events:none;transform:scale(1.02);
+    visibility:hidden;z-index:1;
+    overflow:hidden;
+  }
+  .screen.active{opacity:1;pointer-events:auto;transform:scale(1);visibility:visible;z-index:2;}
+
+  /* decorative icons */
+  .deco{position:absolute;pointer-events:none;opacity:.95;}
+  .deco svg{width:100%;height:100%;display:block;}
+  .float{animation:float 4.5s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  /* ---- Screen 1 ---- */
+  #s1{background:var(--red);}
+  .s1-card{
+    position:relative;z-index:2;
+    background:#ffffff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:26px;
+    padding:2.6rem 3.2rem;
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);
+  }
+  .s1-card .click-hint{color:var(--red);}
+  .title-cursive{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    margin-bottom:1.4rem;
+    color:var(--red);
+    text-shadow:none;
+    opacity:0;animation:fadeIn 1.2s ease forwards .2s;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+  .envelope{
+    width:clamp(220px,40vw,320px);
+    height:clamp(150px,27vw,220px);
+    background:linear-gradient(180deg,#c9183a,#9e0e28);
+    border-radius:6px;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    transition:transform .3s ease, box-shadow .3s ease;
+    opacity:0;animation:popIn .9s ease forwards .6s;
+    perspective:700px;
+    transform-origin:center;
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+  .envelope:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 24px 50px rgba(0,0,0,.4);}
+  .envelope .flap{
+    position:absolute;top:0;left:0;right:0;height:55%;
+    background:linear-gradient(180deg,#d62044,#a8102c);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform .7s ease;
+    border-radius:6px 6px 0 0;
+  }
+  .envelope.open .flap{transform:rotateX(-175deg);}
+  .seal{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#f5d77a,#c9a227);
+    box-shadow:0 4px 10px rgba(0,0,0,.4), inset 0 -3px 6px rgba(0,0,0,.25);
+    z-index:3;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Great Vibes',cursive;font-size:1.6rem;color:#7a5a10;
+    transition:transform .5s ease, opacity .5s ease;
+  }
+  .envelope.open .seal{transform:translate(-50%,-140%);opacity:0;}
+  .click-hint{margin-top:1.4rem;font-size:.95rem;opacity:.9;letter-spacing:.05em;animation:fadeIn 1s ease forwards 1s;opacity:0;}
+
+  /* ---- Screen 2 ---- */
+  #s2{background:#000;}
+  #s2 .bg{
+    position:absolute;inset:0;
+    background:url('images/foto1.jpg') center/cover no-repeat;
+    filter:blur(4px) brightness(1.05) saturate(1.1);
+    transform:scale(1.05);
+  }
+  #s2 .overlay{
+    position:absolute;inset:0;
+    background:rgba(120,0,20,.30);
+    backdrop-filter:blur(1.5px);
+    -webkit-backdrop-filter:blur(1.5px);
+  }
+  #s2 .content{position:relative;z-index:2;text-align:center;padding:1.5rem;max-width:720px;}
+  #s2 h1{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(2.4rem,7vw,4rem);
+    margin-bottom:1rem;
+    opacity:0;animation:fadeIn 1.4s ease forwards .3s;
+  }
+  #s2 p{
+    font-size:clamp(1rem,2.2vw,1.25rem);
+    line-height:1.7;margin-bottom:1.2rem;
+    opacity:0;animation:fadeIn 1.6s ease forwards .9s;
+  }
+  #s2 .date{display:inline-block;padding:.55rem 1.6rem;margin-bottom:1.6rem;border:1px solid rgba(255,255,255,.65);border-radius:40px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-style:italic;font-size:clamp(.9rem,2vw,1.1rem);letter-spacing:.14em;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;animation:fadeIn 1.4s ease forwards 1.4s;}
+  #s2 .click-hint{margin-top:.5rem;opacity:0;animation:fadeIn 1s ease forwards 1.8s;}
+  .continue-btn{
+    margin-top:1rem;
+    background:rgba(255,255,255,.22);
+    color:#fff;border:1px solid rgba(255,255,255,.5);
+    padding:.45rem 1.4rem;border-radius:20px;
+    font-family:'Playfair Display',serif;font-size:.9rem;
+    cursor:pointer;backdrop-filter:blur(4px);
+    transition:background .25s ease, transform .25s ease;
+    opacity:0;animation:fadeIn 1s ease forwards 2s;
+  }
+  .continue-btn:hover{background:rgba(255,255,255,.36);transform:scale(1.05);}
+
+  /* ---- Screen 3 ---- */
+  #s3{background:var(--red);overflow:hidden;}
+  #s3.letter-open{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  #s3.letter-open::-webkit-scrollbar{display:none;}
+  .letter-stage{
+    display:none;align-items:center;justify-content:center;
+    gap:1.8rem;padding:1rem;
+    width:100%;height:100%;
+  }
+  .letter-stage.show{display:flex;animation:fadeIn .6s ease;}
+  .s3-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .s3-intro.hide{display:none;}
+  .big-envelope{
+    width:clamp(150px,28vw,220px);
+    height:clamp(105px,19vw,155px);
+    background:linear-gradient(180deg,#fff,#f2f2f2);
+    border-radius:6px;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 18px 40px rgba(0,0,0,.3);
+    margin-bottom:1.2rem;
+    opacity:0;animation:popIn .8s ease forwards .2s;
+    perspective:600px;
+  }
+  .big-envelope .flap{background:linear-gradient(180deg,#fff,#e6e6e6);}
+  .big-envelope .seal{background:radial-gradient(circle at 35% 35%,#f5d77a,#c9a227);font-size:1.2rem;}
+  .phrase{font-family:'Great Vibes',cursive;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.8rem;text-align:center;opacity:0;animation:fadeIn 1s ease forwards .5s;}
+  .click-hint3{opacity:0;animation:fadeIn 1s ease forwards .9s;}
+
+  /* letter paper */
+  .paper{
+    background:#fff;color:var(--ink);
+    border-radius:14px;
+    padding:2.4rem 3rem;
+    width:80%;
+    max-width:900px;
+    min-height:55vh;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    font-family:'Playfair Display',serif;
+    line-height:1.55;
+    font-size:clamp(.9rem,1.05vw,1.05rem);
+    transform:scale(.85);opacity:0;
+    transition:transform .7s ease, opacity .7s ease;
+    overflow:visible;
+    flex-shrink:0;
+    min-height:auto;
+  }
+  .letter-stage.show .paper{transform:scale(1);opacity:1;}
+  .paper h2{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,3vw,2.4rem);color:var(--red);margin-bottom:1rem;}
+  .paper p{margin-bottom:.85rem;}
+  .paper .sig{margin-top:1rem;font-style:italic;}
+
+  /* photo strip */
+  .photo-frame{
+    flex-shrink:0;
+    background:#fff;
+    padding:.7rem;
+    border-radius:14px;
+    box-shadow:0 18px 40px rgba(0,0,0,.3);
+    display:flex;align-items:center;justify-content:center;
+    transform:scale(.85);opacity:0;
+    transition:transform .7s ease .15s, opacity .7s ease .15s;
+  }
+  .letter-stage.show .photo-frame{transform:scale(1);opacity:1;}
+  .photo-strip{
+    display:flex;flex-direction:column;gap:.7rem;
+  }
+  .photo-strip img{
+    width:clamp(95px,12vw,150px);
+    aspect-ratio:3/4;
+    object-fit:cover;
+    border-radius:8px;
+    box-shadow:0 6px 14px rgba(0,0,0,.2);
+    transition:transform .3s ease;
+  }
+  .photo-strip img:hover{transform:scale(1.03);}
+
+  .back-btn,.home-btn{
+    position:fixed;top:1.2rem;
+    background:rgba(255,255,255,.18);
+    color:#fff;border:1px solid rgba(255,255,255,.4);
+    padding:.5rem 1rem;border-radius:20px;
+    font-family:'Playfair Display',serif;font-size:.95rem;
+    cursor:pointer;backdrop-filter:blur(4px);
+    transition:background .25s ease, transform .25s ease;
+    z-index:6;display:none;
+  }
+  .back-btn{left:1.2rem;}
+  .home-btn{right:1.2rem;}
+  .back-btn.show,.home-btn.show{display:block;}
+  .back-btn:hover,.home-btn:hover{background:rgba(255,255,255,.32);transform:translateX(-3px);}
+
+  /* 3D cake */
+  .cake3d{width:90px;height:110px;position:relative;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));}
+  .cake3d .plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:90px;height:18px;background:linear-gradient(180deg,#f6f6f6,#d8d8d8);border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.25);}
+  .cake3d .layer1{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:80px;height:34px;background:linear-gradient(180deg,#f7a9c4,#e87fa3);border-radius:12px;box-shadow:inset 0 -4px 6px rgba(0,0,0,.15);}
+  .cake3d .layer1::before{content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:linear-gradient(180deg,#ffd1e0,#f7a9c4);border-radius:50%;}
+  .cake3d .layer2{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);width:62px;height:26px;background:linear-gradient(180deg,#ffe0a8,#f5c36a);border-radius:10px;box-shadow:inset 0 -3px 5px rgba(0,0,0,.12);}
+  .cake3d .layer2::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:62px;height:16px;background:linear-gradient(180deg,#fff2cc,#ffe0a8);border-radius:50%;}
+  .cake3d .candle{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:8px;height:22px;background:linear-gradient(180deg,#fff,#e6e6e6);border-radius:2px;}
+  .cake3d .flame{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);width:10px;height:14px;background:radial-gradient(circle at 50% 70%,#ffeb3b,#ff7a00);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flicker 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ff9800);}
+  @keyframes flicker{from{transform:translateX(-50%) scale(1);}to{transform:translateX(-50%) scale(1.15) translateY(-2px);}}
+
+  @media(max-width:720px){
+    .s1-card{padding:1.8rem 2rem;}
+    .letter-stage.show{flex-direction:column;padding:1rem;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
+    .letter-stage.show::-webkit-scrollbar{display:none;}
+    .paper{width:94%;min-height:auto;font-size:.82rem;padding:1.2rem 1.4rem;line-height:1.45;}
+    .photo-strip img{width:24vw;}
+    .photo-strip img{width:28vw;}
+    .photo-frame{width:92%;}
+  }
+
+  /* hide s3 intro when letter open */
+  #s3.letter-open .s3-intro{display:none;}
+</style>
+</head>
+<body>
+
+<!-- Screen 1 -->
+<section id="s1" class="screen active">
+  <!-- deco hearts (bigger) -->
+  <div class="deco float" style="right:7%;top:9%;width:46px;height:46px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="left:8%;top:12%;width:38px;height:38px;animation-delay:.4s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="right:9%;bottom:14%;width:36px;height:36px;animation-delay:1.2s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <!-- gift (bigger) -->
+  <div class="deco float" style="left:5%;bottom:8%;width:72px;height:72px;animation-delay:.6s;"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="26" rx="3"/><rect x="10" y="22" width="44" height="8" rx="2"/><path d="M32 22 C26 16 20 18 24 22 M32 22 C38 16 44 18 40 22"/><path d="M20 14 v-3 M44 14 v-3"/></svg></div>
+  <!-- 3D cake (replaces balloons) -->
+  <div class="deco float" style="right:6%;bottom:8%;width:92px;height:112px;animation-delay:1s;">
+    <div class="cake3d"><div class="plate"></div><div class="layer1"></div><div class="layer2"></div><div class="candle"></div><div class="flame"></div></div>
+  </div>
+  <!-- 3D star -->
+  <div class="deco float" style="right:14%;top:16%;width:54px;height:54px;animation-delay:.3s;">
+    <svg viewBox="0 0 64 64"><defs><radialGradient id="starG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff7c2"/><stop offset="60%" stop-color="#f5d77a"/><stop offset="100%" stop-color="#c9a227"/></radialGradient></defs><polygon points="32,4 39,24 60,24 43,37 50,58 32,45 14,58 21,37 4,24 25,24" fill="url(#starG)" stroke="#b8860b" stroke-width="1.5" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));"/></svg>
+  </div>
+
+  <div class="s1-card">
+    <div class="title-cursive">Happy Birthday!</div>
+    <div class="envelope" id="env1">
+    <div class="flap"></div>
+    <div class="seal">❤</div>
+  </div>
+  <div class="click-hint">Haz clic aquí</div>
+  </div>
+</section>
+
+<!-- Screen 2 -->
+<section id="s2" class="screen">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <!-- deco hearts (bigger) -->
+  <div class="deco float" style="left:6%;top:10%;width:44px;height:44px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="right:8%;top:12%;width:48px;height:48px;animation-delay:.5s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="left:10%;bottom:12%;width:36px;height:36px;animation-delay:.9s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <!-- 3D cake -->
+  <div class="deco float" style="right:7%;bottom:9%;width:92px;height:112px;animation-delay:1.1s;">
+    <div class="cake3d"><div class="plate"></div><div class="layer1"></div><div class="layer2"></div><div class="candle"></div><div class="flame"></div></div>
+  </div>
+  <!-- 3D star -->
+  <div class="deco float" style="left:18%;top:16%;width:54px;height:54px;animation-delay:.3s;">
+    <svg viewBox="0 0 64 64"><defs><radialGradient id="starG3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff7c2"/><stop offset="60%" stop-color="#f5d77a"/><stop offset="100%" stop-color="#c9a227"/></radialGradient></defs><polygon points="32,4 39,24 60,24 43,37 50,58 32,45 14,58 21,37 4,24 25,24" fill="url(#starG3)" stroke="#b8860b" stroke-width="1.5" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));"/></svg>
+  </div>
+  <div class="content">
+    <h1>Happy Birthday Muñequito!</h1>
+    <p>Hoy celebro la suerte de tenerte en mi vida. Espero que este nuevo año esté lleno de momentos increíbles, sonrisas y sueños cumplidos. Nunca olvides lo especial que eres para mí. ❤️</p>
+    <div class="date">12 de diciembre de 2005</div>
+    <div class="click-hint">Haz clic aquí para continuar</div>
+    <button class="continue-btn" id="continueBtn">Continuar</button>
+  </div>
+</section>
+
+<!-- Screen 3 -->
+<section id="s3" class="screen">
+  <!-- deco hearts (bigger) -->
+  <div class="deco float" style="right:5%;top:7%;width:46px;height:46px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="left:6%;top:9%;width:40px;height:40px;animation-delay:.6s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <div class="deco float" style="right:20%;top:20%;width:30px;height:30px;animation-delay:1.3s;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C1 8 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+  <!-- gift (bigger) -->
+  <div class="deco float" style="left:5%;bottom:8%;width:72px;height:72px;animation-delay:.8s;"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="26" rx="3"/><rect x="10" y="22" width="44" height="8" rx="2"/><path d="M32 22 C26 16 20 18 24 22 M32 22 C38 16 44 18 40 22"/><path d="M20 14 v-3 M44 14 v-3"/></svg></div>
+  <!-- 3D cake -->
+  <div class="deco float" style="right:6%;bottom:9%;width:92px;height:112px;animation-delay:.4s;">
+    <div class="cake3d"><div class="plate"></div><div class="layer1"></div><div class="layer2"></div><div class="candle"></div><div class="flame"></div></div>
+  </div>
+  <!-- 3D star -->
+  <div class="deco float" style="left:22%;top:18%;width:42px;height:42px;animation-delay:1s;">
+    <svg viewBox="0 0 64 64"><defs><radialGradient id="starG2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff7c2"/><stop offset="60%" stop-color="#f5d77a"/><stop offset="100%" stop-color="#c9a227"/></radialGradient></defs><polygon points="32,4 39,24 60,24 43,37 50,58 32,45 14,58 21,37 4,24 25,24" fill="url(#starG2)" stroke="#b8860b" stroke-width="1.5" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));"/></svg>
+  </div>
+
+  <div class="s3-intro">
+    <div class="phrase">Hay algo que quiero decirte...</div>
+    <div class="big-envelope" id="env2">
+      <div class="flap"></div>
+      <div class="seal">❤</div>
+    </div>
+    <div class="click-hint click-hint3">Haz clic aquí para abrir tu carta</div>
+  </div>
+
+  <div class="letter-stage" id="letterStage">
+    <div class="paper">
+      <h2>Feliz cumpleaños, mi amor</h2>
+      <p>Hoy celebras tus 21 años, una edad tan especial, y yo celebro la suerte de tenerte en mi vida. Desde que llegaste, todo tiene más color, más sentido y más alegría. Eres la persona que hace que mis días sean mejores, la que me inspira, me calma y me hace sonreír incluso en los momentos más difíciles.</p>
+      <p>En este nuevo año te deseo toda la felicidad del mundo: éxitos en cada meta que te propongas, salud, paz y muchísimos momentos bonitos que te hagan sentir orgulloso de ti mismo. Que cada sueño que tengas se vaya cumpliendo uno a uno, y que nunca te falte alguien que te recuerde lo valioso que eres.</p>
+      <p>No hay palabras suficientes para decirte cuánto significas para mí. Eres mi compañero, mi confidente y mi persona favorita. Gracias por ser como eres, por tu cariño, por tu paciencia y por hacerme sentir amada cada día.</p>
+      <p>Hoy y siempre, quiero que sepas que eres una persona increíblemente especial en mi vida y que no imagino mis días sin ti.</p>
+      <p class="sig">Con todo mi amor,<br>Te amo, Muñequito ❤️</p>
+    </div>
+    <div class="photo-frame">
+      <div class="photo-strip">
+        <img src="images/foto1.jpg" alt="foto1">
+        <img src="images/foto2.jpg" alt="foto2">
+        <img src="images/foto3.jpg" alt="foto3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="back-btn" id="backBtn">← Volver</button>
+
+<script>
+  function closeLetter(){
+    document.getElementById('letterStage').classList.remove('show');
+    document.getElementById('s3').classList.remove('letter-open');
+  }
+  function show(id){
+    closeLetter();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const back = document.getElementById('backBtn');
+    if(id==='s1') back.classList.remove('show'); else back.classList.add('show');
+  }
+  // Screen 1
+  document.getElementById('env1').addEventListener('click', function(){
+    this.classList.add('open');
+    setTimeout(()=>show('s2'), 700);
+  });
+  // Screen 2
+  document.getElementById('s2').addEventListener('click', function(){
+    show('s3');
+  });
+  document.getElementById('continueBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    show('s3');
+  });
+  // Screen 3 open letter
+  document.getElementById('env2').addEventListener('click', function(){
+    document.getElementById('s3').classList.add('letter-open');
+    document.getElementById('letterStage').classList.add('show');
+    document.getElementById('backBtn').classList.add('show');
+  });
+  // back (previous)
+  document.getElementById('backBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    const s3 = document.getElementById('s3');
+    if(s3.classList.contains('active') && s3.classList.contains('letter-open')){
+      closeLetter();
+    } else if(s3.classList.contains('active')){
+      show('s2');
+    } else {
+      show('s1');
+    }
+  });
+</script>
+</body>
+</html>
